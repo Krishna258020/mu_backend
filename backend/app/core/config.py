@@ -17,9 +17,11 @@ class Settings(BaseSettings):
     # OTP
     OTP_EXPIRY_MINUTES: int = 10
     
-    class Config:
-        env_file = ".env"
-        case_sensitive = True
+    model_config = {
+        "env_file": ".env",
+        "case_sensitive": True,
+        "extra": "ignore"  # Ignore extra env vars
+    }
 
 settings = Settings()
 
